@@ -42,17 +42,21 @@ npm test
 ### Building Distributable Packages (macOS / Windows / Linux — All Directly on Mac)
 
 ```bash
-# Build all 3 platforms (macOS arm64 + Windows x64 + Linux x64) with Apple notarization
+# Build all 3 platforms (macOS arm64 + x64, Windows x64, Linux x64) with Apple notarization
+# Automatically clears dist/ before building so stale release files never accumulate
 npm run dist:all
 
 # Build all 3 platforms quickly (macOS Developer ID signed, skips Apple notary wait)
 npm run dist:all:quick
 
-# Or build each platform individually on Mac:
-npm run dist:mac        # macOS arm64 (.dmg & .zip — Developer ID signed + notarized + stapled)
-npm run dist:mac:quick  # macOS arm64 (.dmg & .zip — Developer ID signed, skips notarization)
+# Or build each platform individually on Mac (automatically prunes older-version files in dist/ while keeping current-version artifacts):
+npm run dist:mac        # macOS arm64 & x64 (.dmg — Developer ID signed + notarized + stapled)
+npm run dist:mac:quick  # macOS arm64 & x64 (.dmg — Developer ID signed, skips notarization)
 npm run dist:win        # Windows x64 (NSIS installer .exe & portable .exe)
 npm run dist:linux      # Linux x64 (.AppImage & .deb)
+
+# Manually remove all build artifacts in dist/
+npm run clean:dist
 ```
 
 ## Features
